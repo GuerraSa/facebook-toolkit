@@ -102,3 +102,10 @@ git tag v1.0.1 && git push origin v1.0.1
 ```
 
 GitHub Actions checks that the tag matches `@version`, runs the self-test, and publishes the release with the script attached.
+
+## How this repo works
+
+- [`AGENTS.md`](AGENTS.md): the rules for the AI agents that work on this repo.
+- [`docs/`](docs): what the script is for (`PRODUCT.md`), the plan (`ROADMAP.md`), past choices and why (`DECISIONS.md`), and where things stand (`chats/NEXT.md`).
+- [`TODO.md`](TODO.md): small open tasks.
+- `scripts/checks.sh`: runs every check. GitHub runs the same script on each push that changes code.
