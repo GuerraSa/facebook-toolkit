@@ -1,12 +1,11 @@
 # Start here
 
-Last updated: 2026-12-24. **Where we are:** v1.1.2 is the latest version, with every feature in the README. The project template was added on branch `adopt-template`; it is not merged yet.
+Last updated: 2026-12-24. **Where we are:** v1.1.2 is the latest version, with every feature in the README. The project template was added on 2026-12-24.
 
 **Next:**
 
-1. The owner reviews and merges the `adopt-template` branch, then runs `scripts/setup-github.sh`.
-2. The first item in `TODO.md`: "www." in the blocked websites list.
-3. Phase 1 in `docs/ROADMAP.md`.
+1. The first item in `TODO.md`: "www." in the blocked websites list.
+2. Phase 1 in `docs/ROADMAP.md`.
 
 How we got here, newest first: `docs/chats/history.md`, and each chat's report in `docs/chats/`.
 
