@@ -41,7 +41,7 @@ Hidden things disappear completely. Nothing is deleted or reported: switch a fea
 - **Hide counts:** the like, comment and share numbers under posts.
 
 ### Marketplace
-- **Hide button (on):** every listing gets a **✕** in its top-right corner. Click it and that listing is hidden for good, even after you reload or come back days later. To bring hidden listings back, open the settings and click **Show my N hidden listings again**.
+- **Hide button (on):** every listing gets a **✕** in its top-right corner. Click it and that listing is hidden for good, even after you reload or come back days later. To bring hidden listings back, open the settings and click **Show my N hidden listings again**; it asks before clearing the list.
 - **Sponsored listings and ad tiles (on)** are hidden, so the grid shows only real listings.
 - **Search rules:** type them into Marketplace's own search box. `"floor lamp"` keeps only titles with those words, `-broken` hides titles with that word, and `in:austin` keeps only listings in that place. For example: `"floor lamp" -broken in:austin`. Facebook still searches for the whole text, so start with a plain word search and add rules after it.
 
