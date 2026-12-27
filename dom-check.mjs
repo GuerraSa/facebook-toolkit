@@ -215,6 +215,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = mkdtempSync(join(tmpdir(), 'fbt-'));
 const port = 9300 + Math.floor(Math.random() * 500);
 const proc = spawn(browser, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--window-size=1280,800', 'about:blank'], { stdio: 'ignore' });
+const exited = new Promise((r) => { proc.once('exit', r); });
 let failed = 0;
 try {
   let targets;
@@ -237,7 +238,9 @@ try {
     for (const [what, ok] of Object.entries(results)) { if (ok !== true) failed++; console.log(`  ${ok === true ? '✓' : '✗'} ${what}`, ok === true || ok === false ? '' : ok); }
   }
   send('Browser.close'); // a killed Chrome takes much longer to be gone
-} catch (e) { proc.kill('SIGKILL'); throw e; } finally {
+  await Promise.race([exited, sleep(20000)]);
+} finally {
+  proc.kill('SIGKILL'); // does nothing once Chrome has closed
   server.close();
   // Chrome keeps files open for some seconds after it closes, and Windows can't delete the folder until then.
   for (let i = 0; i < 60 && existsSync(profile); i++) { try { rmSync(profile, { recursive: true, force: true }); } catch { await sleep(500); } }
