@@ -44,6 +44,7 @@ assert.strictEqual(cleanUrl('https://www.facebook.com/someone?__cft__[0]=abc&__t
 assert.strictEqual(cleanUrl('https://www.facebook.com/share/p/1A/?mibextid=xyz&rdid=q'), 'https://www.facebook.com/share/p/1A/');
 assert.strictEqual(cleanUrl('https://example.com/a b?x=1'), 'https://example.com/a b?x=1');
 // A redirect that holds anything but a full web link stays exactly as it was, so it never becomes a javascript: link.
+delete URL.canParse; // Safari 16 and Chrome 119 don't have it
 for (const host of ['l.facebook.com', 'lm.facebook.com']) {
   const via = (to) => `https://${host}/l.php?u=${encodeURIComponent(to)}&h=AT0`;
   const bad = via('javascript:alert(1)');

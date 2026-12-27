@@ -62,7 +62,9 @@
     if (/^l[m]?\.facebook\.com$/.test(u.hostname) && u.pathname === '/l.php' && u.searchParams.get('u')) {
       const to = u.searchParams.get('u');
       // Only web links: a javascript: address must never end up in a link on the page.
-      return /^https?:\/\//i.test(to) && URL.canParse(to) ? cleanUrl(to) : href;
+      if (!/^https?:\/\//i.test(to)) return href;
+      try { new URL(to); } catch { return href; }
+      return cleanUrl(to);
     }
     const drop = [...u.searchParams.keys()].filter((k) => TRACKING.test(k));
     if (!drop.length) return href;
