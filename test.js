@@ -43,6 +43,20 @@ assert.strictEqual(cleanUrl('https://l.facebook.com/l.php?u=https%3A%2F%2Fexampl
 assert.strictEqual(cleanUrl('https://www.facebook.com/someone?__cft__[0]=abc&__tn__=R&id=5'), 'https://www.facebook.com/someone?id=5');
 assert.strictEqual(cleanUrl('https://www.facebook.com/share/p/1A/?mibextid=xyz&rdid=q'), 'https://www.facebook.com/share/p/1A/');
 assert.strictEqual(cleanUrl('https://example.com/a b?x=1'), 'https://example.com/a b?x=1');
+// A redirect that holds anything but a full web link stays exactly as it was, so it never becomes a javascript: link.
+for (const host of ['l.facebook.com', 'lm.facebook.com']) {
+  const via = (to) => `https://${host}/l.php?u=${encodeURIComponent(to)}&h=AT0`;
+  const bad = via('javascript:alert(1)');
+  for (const to of ['javascript:alert(1)', 'JavaScript:alert(1)', ' javascript:alert(1)', 'java\nscript:alert(1)', 'data:text/html,x', '/someone', '//example.org/', 'example.org', 'https://']) {
+    assert.strictEqual(cleanUrl(via(to)), via(to));
+  }
+  assert.strictEqual(cleanUrl(bad + '&fbclid=x'), bad + '&fbclid=x');
+  assert.strictEqual(cleanUrl(via(bad)), bad); // nested: still a Facebook link
+  assert.strictEqual(cleanUrl(via(via('https://example.org/'))), 'https://example.org/');
+  for (const scheme of ['http', 'https']) {
+    assert.strictEqual(cleanUrl(via(`${scheme}://example.org/?a=1&utm_source=x`)), `${scheme}://example.org/?a=1`);
+  }
+}
 
 // A post keeps the same fingerprint wherever it shows up; posts with nothing to go on get none.
 assert.strictEqual(postKey(['/someone', '/groups/1/posts/777/?__cft__[0]=x'], 'hi'), postKey(['https://www.facebook.com/groups/1/posts/777/'], 'other'));

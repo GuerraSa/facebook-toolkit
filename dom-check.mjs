@@ -66,6 +66,7 @@ ${post('pic','<svg id="avatar" width="40" height="40"><image href="x.png" width=
 <div class="rail2"><div id="rr2"><div><h3><span>Sponsored</span></h3></div><div>${ad('Pan Co')}${ad('Hat Co')}</div><div></div></div><div id="contacts2"><h3>Contacts</h3><a href="/bo">Bo</a></div></div>
 <div class="rail"><div id="ad1">${ad('Lamp Co')}</div><div id="ad2">${ad('Shoe Co')}</div><div id="contacts"><h3>Contacts</h3><a href="/ann">Ann</a></div></div>
 <a id="ext" target="_blank" href="https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.org%2F%3Fa%3D1%26fbclid%3Dx&amp;h=AT0">ext</a>
+<a id="script" href="https://l.facebook.com/l.php?u=javascript%3Avoid(0)&amp;h=AT0">script</a>
 <a id="int" href="/someone?__cft__[0]=abc&amp;__tn__=R&amp;id=5">int</a>
 <div id="player"><div><video id="vid"></video><div id="overlay"></div></div></div>
 <div style="height:3000px"></div>
@@ -135,6 +136,9 @@ const CHECKS = [
     const ext = document.getElementById('ext'), int = document.getElementById('int');
     ext.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
     r['outside link unwrapped and cleaned'] = ext.href === 'https://example.org/?a=1';
+    const bad = document.getElementById('script'), before = bad.href;
+    bad.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    r['redirect holding a script left alone'] = bad.href === before && bad.protocol === 'https:';
     ext.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     r['Facebook never sees the outside click'] = !reached;
     int.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
