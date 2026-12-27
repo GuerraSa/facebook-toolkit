@@ -11,3 +11,6 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [ ] Support quotes after in: and - in Marketplace search rules
   Where: facebook-toolkit.user.js:118 (`mpRules`). `in:"san jose"` is read as the place `"san`, quote mark included, so every listing is hidden; `-"needs work"` hides nothing. Reproduced in Node. Only with search rules switched on.
   Done when: `test.js` shows `in:"san jose"` keeps a listing in San Jose and hides one in Dallas, `-"needs work"` hides a title with those words, and the README's search rules mention both.
+- [ ] Don't stop on Facebook's "leaving Facebook" page
+  Where: facebook-toolkit.user.js:167 (`cleanAddress`). On `l.facebook.com/l.php?u=<web link>` it passes another site's address to `history.replaceState`, which the browser refuses with a SecurityError, so the rest of the script doesn't run on that page. Reproduced in Chrome on a local page under that address.
+  Done when: a check that fails on the old code shows the script starting on that address without an error and leaving the address as it was, and tracking tags are still removed from other Facebook addresses.
