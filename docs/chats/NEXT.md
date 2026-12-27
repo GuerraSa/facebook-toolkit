@@ -1,6 +1,6 @@
 # Start here
 
-Last updated: 2026-12-27. **Where we are:** v1.1.2 is the latest version, with every feature in the README. Merged but not released: the redirect fix (#4), and the scrolled-past list, "5 more minutes" and hidden-listings fixes (#6).
+Last updated: 2026-12-27. **Where we are:** v1.1.3 is the latest version, with every feature in the README.
 
 **Next:**
 
@@ -11,7 +11,6 @@ How we got here, newest first: `docs/chats/history.md`, and each chat's report i
 
 ## Waiting on the owner
 
-- An OK to release v1.1.3 with the fixes of #4 and #6. Until then your browser keeps v1.1.2.
 - Which exact Meta AI labels do you see on Facebook (the wording only, no names)? The rule hides any short text that starts with "Meta AI", so it could also hide something a friend wrote (facebook-toolkit.user.js:316).
 - When you open a group post from a notification or a shared link, does the address contain `/permalink/`? If so, that post could be hidden: `SINGLE` (facebook-toolkit.user.js:278) doesn't know that address.
 - After each release: scroll your own feed and Marketplace, and note anything that should be hidden and isn't, or the other way round. No check can visit real Facebook.

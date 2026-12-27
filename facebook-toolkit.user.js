@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Facebook Toolkit
 // @namespace    https://github.com/GuerraSa/facebook-toolkit
-// @version      1.1.2
+// @version      1.1.3
 // @description  A calmer Facebook: hides ads, suggestions, reels, Meta AI and your own filters; cleaner links, video controls, a Marketplace hide button, break reminders and colors.
 // @author       GuerraSa
 // @match        *://*.facebook.com/*
