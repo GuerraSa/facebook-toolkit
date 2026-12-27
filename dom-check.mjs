@@ -130,6 +130,19 @@ const CHECKS = [
     r['scrolled-past posts remembered'] = Object.keys(__store.seen || {}).length > 1;
     r['…but not hidden until next visit'] = h('normal') === null;
     return r;`],
+  ['Switching off "already scrolled past" keeps the list', '/', `__store.settings = { seenDays: 7 }; __store.seen = { ${JSON.stringify(postKey([], LONG + 'See more'))}: Date.now() - 3600e3 };`, `
+    const hidden = () => document.getElementById('long').getAttribute('data-fbt-hide') === 'seen';
+    const days = (n) => { __menu(); [...document.querySelectorAll('#fbt-panel select')].find((s) => s.querySelector('option[value="90"]')).value = n; document.querySelector('.fbt-save').click(); };
+    const before = Object.keys(__store.seen)[0], mid = document.body.scrollHeight / 2;
+    let y = 0; const scrollTo = async (end) => { for (; y < end; y += 300) { window.scrollTo(0, y); await sleep(50); } };
+    await scrollTo(mid); // a save is now waiting
+    days('0');
+    const r = { 'post shown again when switched off': !hidden() };
+    await scrollTo(document.body.scrollHeight); await sleep(3600);
+    r['saved list not erased'] = before in __store.seen;
+    days('7');
+    r['post hidden again when switched back on'] = hidden();
+    return r;`],
   ['Links and videos', '/?x=1&fbclid=zzz', `__store.settings = { clickToPlay: true, videoKeys: true };`, `
     const r = { 'address bar cleaned': location.search === '?x=1' };
     let reached = false; document.body.addEventListener('click', () => { reached = true; });
@@ -152,11 +165,11 @@ const CHECKS = [
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '>', bubbles: true }));
     r['Shift+> speeds up and is remembered'] = v.playbackRate === 1.25 && __store.rate === 1.25;
     return r;`],
-  ['Break screen', '/', `__store.settings = { breakMin: 15 }; __store.usage = { last: Date.now(), secs: 15 * 60 };`, `
+  ...[15, 40].map((min) => [`Break screen, 15-minute limit, ${min} minutes counted`, '/', `__store.settings = { breakMin: 15 }; __store.usage = { last: Date.now(), secs: ${min} * 60 };`, `
     const r = { 'break screen shown': !!document.getElementById('fbt-break') };
     document.querySelector('#fbt-break button').click();
     r['"5 more minutes" lets you back in'] = !document.getElementById('fbt-break') && __store.usage.secs === 10 * 60;
-    return r;`],
+    return r;`]),
   ['A post opened from a link is never hidden', '/groups/1/posts/9/', '', `
     const h = (id) => document.getElementById(id).getAttribute('data-fbt-hide');
     return { 'group post with Join kept': h('group') === null, 'sponsored and reel posts kept': h('spons1') === null && h('reel') === null && !document.querySelector('#adpost [data-fbt-hide]') };`],
@@ -176,7 +189,10 @@ const CHECKS = [
     r['saved, keeping the other tab\\'s listing'] = JSON.stringify(__store.hiddenItems) === '["999","222"]';
     __menu(); const c = [...document.querySelectorAll('#fbt-panel button')].find((b) => b.textContent.includes('hidden listings'));
     r['clear button counts both'] = c.textContent.includes(' 2 ');
+    let answer = false; window.confirm = () => answer;
     c.click(); await sleep(50);
+    r['clear button asks first'] = __store.hiddenItems.length === 2 && document.querySelectorAll('[data-fbt-hide]').length === 1;
+    answer = true; c.click(); await sleep(50);
     r['cleared, listing back'] = !document.querySelector('[data-fbt-hide]') && __store.hiddenItems.length === 0 && document.querySelectorAll('.fbt-x').length === 4;
     return r;`],
   ['Marketplace: one listing first, more load later', '/marketplace/one', '', `
@@ -220,7 +236,12 @@ try {
     if (!results) { failed++; console.log('  ✗ check crashed:', res.result.exceptionDetails?.exception?.description || 'no result'); continue; }
     for (const [what, ok] of Object.entries(results)) { if (ok !== true) failed++; console.log(`  ${ok === true ? '✓' : '✗'} ${what}`, ok === true || ok === false ? '' : ok); }
   }
-  ws.close();
-} finally { proc.kill('SIGKILL'); server.close(); await sleep(300); rmSync(profile, { recursive: true, force: true }); }
+  send('Browser.close'); // a killed Chrome takes much longer to be gone
+} catch (e) { proc.kill('SIGKILL'); throw e; } finally {
+  server.close();
+  // Chrome keeps files open for some seconds after it closes, and Windows can't delete the folder until then.
+  for (let i = 0; i < 60 && existsSync(profile); i++) { try { rmSync(profile, { recursive: true, force: true }); } catch { await sleep(500); } }
+  if (existsSync(profile)) console.log(`\nCould not delete ${profile}`);
+}
 console.log(failed ? `\n${failed} check(s) failed` : '\nAll checks passed');
 process.exit(failed ? 1 : 0);

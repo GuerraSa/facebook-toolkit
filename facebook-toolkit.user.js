@@ -259,6 +259,7 @@
   const saveSeenSoon = () => {
     seenSave = seenSave || setTimeout(() => {
       seenSave = null;
+      if (!settings.seenDays) return; // switched off meanwhile: pruning for 0 days would erase the saved list
       seen = pruneSeen({ ...GM_getValue('seen', {}), ...seen }); // keep what other tabs saved
       GM_setValue('seen', seen);
     }, 3000);
@@ -558,7 +559,8 @@
       more);
     more.onclick = () => {
       usage = GM_getValue('usage', usage);
-      usage = { ...usage, secs: Math.max(0, usage.secs - 5 * 60) };
+      // From the limit, not the count: time on other pages counts too, so the count can be far past it.
+      usage = { ...usage, secs: Math.max(0, Math.min(usage.secs, settings.breakMin * 60) - 5 * 60) };
       GM_setValue('usage', usage);
       showBreak();
     };
@@ -691,6 +693,7 @@
       el('div', { className: 'fbt-row fbt-sticky' }, save, el('button', { textContent: 'Cancel', onclick: close })));
 
     clear.onclick = () => {
+      if (!confirm('Show all your hidden listings again? This clears the saved list.')) return;
       hiddenItems.clear();
       GM_setValue('hiddenItems', []);
       clear.textContent = 'Hidden listings cleared';
