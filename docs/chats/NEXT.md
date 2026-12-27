@@ -1,6 +1,6 @@
 # Start here
 
-Last updated: 2026-12-24. **Where we are:** v1.1.2 is the latest version, with every feature in the README. The project template was added on 2026-12-24.
+Last updated: 2026-12-27. **Where we are:** v1.1.2 is the latest version, with every feature in the README. Merged but not released: the redirect fix (#4).
 
 **Next:**
 
@@ -11,6 +11,7 @@ How we got here, newest first: `docs/chats/history.md`, and each chat's report i
 
 ## Waiting on the owner
 
+- An OK to release v1.1.3 with the redirect fix (#4). Until then your browser keeps v1.1.2.
 - After each release: scroll your own feed and Marketplace, and note anything that should be hidden and isn't, or the other way round. No check can visit real Facebook.
 
 ## Due

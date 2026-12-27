@@ -55,11 +55,17 @@
   // Tracking tags Facebook (and others) add to links.
   const TRACKING = /^(fbclid|__cft__.*|__tn__|__xts__.*|mibextid|rdid|share_url|comment_tracking|paipv|eav|utm_.*)$/i;
 
-  // The same link without tracking; Facebook's "leaving Facebook" redirect (l.facebook.com/l.php?u=…) becomes the real address.
+  // The same link without tracking; Facebook's "leaving Facebook" redirect (l.facebook.com/l.php?u=…) to a web link becomes the real address.
   function cleanUrl(href) {
     let u;
     try { u = new URL(href, 'https://www.facebook.com/'); } catch { return href; }
-    if (/^l[m]?\.facebook\.com$/.test(u.hostname) && u.pathname === '/l.php' && u.searchParams.get('u')) return cleanUrl(u.searchParams.get('u'));
+    if (/^l[m]?\.facebook\.com$/.test(u.hostname) && u.pathname === '/l.php' && u.searchParams.get('u')) {
+      const to = u.searchParams.get('u');
+      // Only web links: a javascript: address must never end up in a link on the page.
+      if (!/^https?:\/\//i.test(to)) return href;
+      try { new URL(to); } catch { return href; }
+      return cleanUrl(to);
+    }
     const drop = [...u.searchParams.keys()].filter((k) => TRACKING.test(k));
     if (!drop.length) return href;
     drop.forEach((k) => u.searchParams.delete(k));
