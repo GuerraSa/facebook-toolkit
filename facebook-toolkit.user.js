@@ -75,7 +75,7 @@
   const hostOf = (href) => { try { return new URL(cleanUrl(href), 'https://www.facebook.com/').hostname.replace(/^www\./, ''); } catch { return ''; } };
 
   // Why a post should be hidden (a RULES key, 'source' or 'phrase'), or null to keep it.
-  // labels: Set of squashed short texts found in the post; links: its link addresses; text: all its text.
+  // labels: Set of squashed short texts found in the post; links: its link addresses; text: its own text, without comments.
   function classify({ labels, links, text }, settings) {
     for (const [key, r] of Object.entries(RULES)) {
       if (!settings[key]) continue;
@@ -228,8 +228,8 @@
     const labels = new Set();
     const add = (s) => s && s.length < 60 && labels.add(squash(s));
     // Words in comments must not hide the post. Comments are labelled "Comment by …", and are articles inside the post's article.
-    const mine = (sel) => [...post.querySelectorAll(sel)].filter((el) => !el.closest(COMMENTS) &&
-      !el.closest('[role="article"]')?.parentElement?.closest('[role="article"]'));
+    const own = (el) => !el.closest(COMMENTS) && !el.closest('[role="article"]')?.parentElement?.closest('[role="article"]');
+    const mine = (sel) => [...post.querySelectorAll(sel)].filter(own);
     for (const el of mine('span, a, h2, h3, h4, [role="button"]')) add(el.textContent.trim());
     // Facebook scrambles the word "Sponsored" in several ways; read it back the way the screen shows it.
     for (const el of mine('[aria-label]')) add(el.getAttribute('aria-label'));
@@ -240,7 +240,10 @@
     for (const a of mine('a')) if (a.textContent.length < 60) add(a.innerText);
     const links = mine('a[href]').map((a) => a.getAttribute('href'));
     const body = post.querySelector('[data-ad-preview="message"], [data-ad-comet-preview="message"]')?.textContent;
-    return { labels, links, text: post.textContent, body };
+    let text = '';
+    const walk = document.createTreeWalker(post, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (own(walk.currentNode.parentElement)) text += walk.currentNode.data;
+    return { labels, links, text, body };
   }
 
   // Posts already checked and kept, with their text length then; only a post whose text changed is checked again.

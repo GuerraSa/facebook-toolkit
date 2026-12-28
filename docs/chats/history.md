@@ -2,6 +2,8 @@
 
 What was merged or built, one paragraph each, newest first: pull request, DECISIONS numbers, and how it was checked. `NEXT.md` stays short by moving its finished items here.
 
+**Words in comments no longer hide a post (2026-12-27, #10):** written by aihub. A listed word or phrase was searched for in the whole post, comments included; now only in the post's own text, with the rule that labels and links already used. `dom-check.mjs` has four new checks, three of which fail on the old code. Known limits, the same as for labels: a comment without Facebook's "Comment by" or "Reply by" label, in a post that isn't marked as an article, still counts; a shared post marked as an article inside the outer one doesn't. Not released yet.
+
 **Three fixes before v1.1.3 (2026-12-27, #6):** switching off "Hide posts I already scrolled past" no longer erases the saved list; "5 more minutes" always removes the break screen, however far the count is past the limit; "Show my N hidden listings again" asks first (the owner's choice). Each has a check in `dom-check.mjs` that fails on the old code. That check also waits for Chrome to close before it deletes its temporary folder: on Windows it crashed there after passing. Released in v1.1.3.
 
 **The audit's tasks in `TODO.md` (2026-12-27, #5):** what aihub's audit found, each bug reproduced first, and its questions in `NEXT.md`. No code changes.
