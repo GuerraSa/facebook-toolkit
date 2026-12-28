@@ -45,6 +45,10 @@ ${post('pymk', '<span>People you may know</span>')}
 ${post('group', '<a href="/groups/1">Cats</a> · <div role="button"><span>Join</span></div>')}
 ${post('reel', '<a href="/reel/99">watch</a>')}
 ${post('phrase', '<p>Huge GIVEAWAY time</p>')}
+<div id="saidcomment"><div aria-posinset="2"><h4><a href="/someone">Someone</a></h4><p>body</p>${comment('Huge giveaway time')}</div></div>
+<div id="saidreply"><div aria-posinset="2"><h4><a href="/someone">Someone</a></h4><p>body</p><div role="article" aria-label="Reply by Friend"><span>Huge giveaway time</span></div></div></div>
+${post('saidnested', comment2('Huge giveaway time'))}
+${post('saidown', '<div data-ad-preview="message">Giveaway <span>time</span></div>' + comment('Nice'))}
 ${post('comments', comment('Join') + comment2('Reels') + comment2('<a href="/reel/5">this one</a>'))}
 <div id="plain"><div aria-posinset="2"><h4><a href="/someone">Someone</a></h4><p>body</p>${comment('Join')}</div></div>
 ${post('replies', '<div role="article" aria-label="Reply by Friend"><span>Sponsored</span></div>')}
@@ -107,6 +111,11 @@ const CHECKS = [
     r['settings saved'] = __store.settings.sponsored === false && JSON.stringify(__store.settings.phrases) === '["giveaway time"]';
     r['sponsored posts and ads shown again'] = h('spons1') === null && h('late') === null && h('ad1') === null && !document.querySelector('#adpost [data-fbt-hide]');
     r['phrase post hidden'] = h('phrase') === 'phrase';
+    const untouched = (id) => h(id) === null && !document.querySelector('#' + id + ' [data-fbt-hide]');
+    r['phrase in a labelled comment ignored'] = untouched('saidcomment');
+    r['phrase in a labelled reply ignored'] = untouched('saidreply');
+    r['phrase in a nested comment ignored'] = untouched('saidnested');
+    r['phrase in the post\\'s own text hidden, with a comment below'] = h('saidown') === 'phrase';
     r['other categories still hidden'] = h('reel') === 'reels';
     return r;`],
   ['Feed: every option on', '/', `__store.settings = { follow: true, stories: true, composer: true, seeMore: true, noCounts: true, noPics: true,

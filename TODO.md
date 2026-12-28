@@ -8,11 +8,11 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [x] Make "5 more minutes" always remove the break screen
   Where: facebook-toolkit.user.js:559-564 (`more.onclick`). It takes 5 minutes off the counted time, but time counts on every Facebook page and the screen shows only on feeds, so the count can be far over the limit. With a 15-minute limit and 40 minutes counted, one click leaves 35 and the screen stays. Fix: cap the count at the limit before subtracting. Reproduced in Chrome.
   Done when: `dom-check.mjs` shows that with a 15-minute limit, one click removes the screen and leaves 10 minutes counted, starting from both 15 and 40 minutes.
-- [ ] Ignore words in comments when matching the owner's phrases
+- [x] Ignore words in comments when matching the owner's phrases
   Where: facebook-toolkit.user.js:227-243 (`facts`, `text: post.textContent`), used at lines 92-93. Labels and links skip comments, but the phrase text doesn't, so a visible comment with a listed word hides the whole post. Reproduced in Chrome with a labelled comment, a reply and an unlabelled nested comment.
   Done when: `dom-check.mjs` keeps posts whose labelled comment, reply or nested comment holds a listed phrase, still hides posts with the phrase in their own text (also without a `data-ad-preview` attribute), and all checks pass.
 - [ ] Keep settings saved in another tab while the panel is open
-  Where: facebook-toolkit.user.js:673-713 (`openSettings`, `save.onclick`). The panel reads the settings when it opens, and Save writes every field back, so what another tab saved in between is lost. Fix: on Save, read the stored settings again and apply only the fields changed in this panel. Reproduced in Chrome.
+  Where: facebook-toolkit.user.js:676-716 (`openSettings`, `save.onclick`). The panel reads the settings when it opens, and Save writes every field back, so what another tab saved in between is lost. Fix: on Save, read the stored settings again and apply only the fields changed in this panel. Reproduced in Chrome.
   Done when: `dom-check.mjs` opens the panel, stores new phrases and websites as another tab would, changes one other option and clicks Save: all the changes are stored, and editing a list in the panel still saves.
 - [ ] Accept "www." in the blocked websites list
   Where: facebook-toolkit.user.js:85 (`classify`). "www." is only dropped after "https://", so an entry typed as `www.example.com` never matches a link to example.com. Reproduced in Node.
@@ -21,7 +21,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
   Where: facebook-toolkit.user.js:122-130 (`mpRules`) and the README's search rules. `in:"san jose"` is read as the place `"san`, quote mark included, so every listing is hidden; `-"needs work"` hides nothing. Reproduced in Node. Only with search rules switched on.
   Done when: `test.js` shows `in:"san jose"` keeps a listing in San Jose and hides one in Dallas, `-"needs work"` hides a listing with those words, and the existing rules still pass. The README mentions both and says the rules search the listing's whole text, not only its title.
 - [ ] Go back to the video's own speed after a 2x hold
-  Where: facebook-toolkit.user.js:488-496 (`endHold`). With the speed keys off it always goes back to 1x, even when the video was playing at 1.5x; the README says letting go goes back. Fix: remember the speed when the hold starts. Reproduced in Chrome.
+  Where: facebook-toolkit.user.js:491-499 (`endHold`). With the speed keys off it always goes back to 1x, even when the video was playing at 1.5x; the README says letting go goes back. Fix: remember the speed when the hold starts. Reproduced in Chrome.
   Done when: `dom-check.mjs` holds on a video playing at 1.5x with the speed keys off: 2x while held, 1.5x after. That check also covers "Hold for 2x" in Phase 1 of `docs/ROADMAP.md`: tick it there.
 - [ ] Don't stop on Facebook's "leaving Facebook" page
   Where: facebook-toolkit.user.js:173 (`cleanAddress`, defined at line 169). On `l.facebook.com/l.php?u=<web link>` it passes another site's address to `history.replaceState`, which the browser refuses with a SecurityError, so the rest of the script doesn't run on that page. Reproduced in Chrome on a local page under that address.

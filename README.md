@@ -31,7 +31,7 @@ Hidden things disappear completely. Nothing is deleted or reported: switch a fea
 - **AI-labelled posts:** posts Facebook marks as made with AI ("AI info").
 
 ### Your filters
-- **Words and phrases:** hide any post that contains a word or phrase you list, such as `giveaway` or `crypto`. Capital letters don't matter.
+- **Words and phrases:** hide any post that contains a word or phrase you list, such as `giveaway` or `crypto`. Capital letters don't matter. Words in comments don't count.
 - **People, Pages and websites:** hide posts from or mentioning names you list (`Jane Doe`), or with links to sites you list (`example.com`, including its subdomains).
 - **Posts you already scrolled past:** remembered for 1, 3, 7, 30 or 90 days and hidden the next time you open Facebook, so you see something new. The list stays in your browser.
 
