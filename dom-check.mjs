@@ -135,6 +135,24 @@ const CHECKS = [
       'normal post kept': h('normal') === null,
       'profile picture hidden': getComputedStyle(document.getElementById('avatar')).display === 'none',
       'accent color applied': getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() === '#ff0000' };`],
+  ['Settings saved in another tab while the panel is open', '/', `__store.settings = { phrases: ['old words'], sources: ['Old Page'] };`, `
+    const h = (id) => document.getElementById(id).getAttribute('data-fbt-hide');
+    const is = (key, want) => JSON.stringify(__store.settings[key]) === JSON.stringify(want);
+    const otherTab = (changes) => { __store.settings = { ...__store.settings, ...changes }; };
+    __menu(); let p = document.getElementById('fbt-panel');
+    otherTab({ phrases: ['giveaway time'], sources: ['example.com'] });
+    p.querySelector('input').checked = false; p.querySelector('.fbt-save').click(); // the first option: sponsored
+    const r = { 'phrases from the other tab kept': is('phrases', ['giveaway time']), 'websites from the other tab kept': is('sources', ['example.com']),
+      'option changed in the panel saved': is('sponsored', false),
+      'page uses all three': h('phrase') === 'phrase' && h('linked') === 'source' && h('spons1') === null };
+    __menu(); p = document.getElementById('fbt-panel');
+    otherTab({ reels: false });
+    const [phrases, sources] = p.querySelectorAll('textarea');
+    phrases.value = ' garden club \\n\\ngiveaway time'; sources.value = ''; p.querySelector('.fbt-save').click();
+    r['lists edited in the panel saved'] = is('phrases', ['garden club', 'giveaway time']) && is('sources', []);
+    r['checkbox changed in the other tab kept'] = is('reels', false);
+    r['page uses the edited lists'] = h('keyed') === 'phrase' && h('linked') === null && h('reel') === null;
+    return r;`],
   ['Hide posts already scrolled past', '/', `__store.settings = { seenDays: 7 }; __store.seen = { ${JSON.stringify(postKey([], LONG + 'See more'))}: Date.now() - 3600e3 };`, `
     const h = (id) => document.getElementById(id).getAttribute('data-fbt-hide');
     const r = { 'post seen yesterday hidden': h('long') === 'seen', 'other posts kept': h('normal') === null };

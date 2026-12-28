@@ -2,6 +2,8 @@
 
 What was merged or built, one paragraph each, newest first: pull request, DECISIONS numbers, and how it was checked. `NEXT.md` stays short by moving its finished items here.
 
+**Settings saved in another tab survive an open panel (2026-12-29):** Save wrote every field back, so what another tab had saved since the panel opened was lost. Now Save reads the stored settings again and changes only what was edited in this panel. If both tabs edited the same list, the last Save wins. Done by aihub. `dom-check.mjs` has a new check that fails on the old code. Not released yet.
+
 **Quotes work after `in:` and `-` in Marketplace search rules (2026-12-29):** `in:"san jose"` hid every listing and `-"needs work"` hid nothing. Now both take a phrase, and the README says that the rules search all the text shown on a listing. Done by aihub. Checked in `test.js`, which fails on the old code. Not released yet.
 
 **"www." works in the blocked websites list (2026-12-29):** an entry typed as `www.example.com` never matched a link to example.com. Now an entry works with or without "www." and "https://". A Page's Facebook address in the list is ignored: it hid every post that links to Facebook. Done by aihub, the last point found by code-review. Checked in `test.js`, which fails on the old code. Not released yet.

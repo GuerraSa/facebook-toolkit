@@ -11,7 +11,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [x] Ignore words in comments when matching the owner's phrases
   Where: facebook-toolkit.user.js:227-243 (`facts`, `text: post.textContent`), used at lines 92-93. Labels and links skip comments, but the phrase text doesn't, so a visible comment with a listed word hides the whole post. Reproduced in Chrome with a labelled comment, a reply and an unlabelled nested comment.
   Done when: `dom-check.mjs` keeps posts whose labelled comment, reply or nested comment holds a listed phrase, still hides posts with the phrase in their own text (also without a `data-ad-preview` attribute), and all checks pass.
-- [ ] Keep settings saved in another tab while the panel is open
+- [x] Keep settings saved in another tab while the panel is open
   Where: facebook-toolkit.user.js:676-716 (`openSettings`, `save.onclick`). The panel reads the settings when it opens, and Save writes every field back, so what another tab saved in between is lost. Fix: on Save, read the stored settings again and apply only the fields changed in this panel. Reproduced in Chrome.
   Done when: `dom-check.mjs` opens the panel, stores new phrases and websites as another tab would, changes one other option and clicks Save: all the changes are stored, and editing a list in the panel still saves.
 - [x] Accept "www." in the blocked websites list
