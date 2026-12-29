@@ -485,13 +485,18 @@
     const v = videoAt(e);
     if (v) lastVideo = v;
     if (settings.hold2x && v && !v.paused && e.button === 0) {
-      holdTimer = setTimeout(() => { holding = v; v.playbackRate = 2; toast('2x'); }, 400);
+      holdTimer = setTimeout(() => {
+        if (holding) return; // a second finger: 2x is not the video's own speed
+        holding = { v, speed: v.playbackRate };
+        v.playbackRate = 2;
+        toast('2x');
+      }, 400);
     }
   }, true);
   const endHold = () => {
     clearTimeout(holdTimer);
     if (!holding) return;
-    holding.playbackRate = settings.videoKeys ? rate : 1;
+    holding.v.playbackRate = settings.videoKeys ? rate : holding.speed;
     holding = null;
     // Letting go would count as a click and pause the video; skip that one click.
     addEventListener('click', swallowClick, true);
