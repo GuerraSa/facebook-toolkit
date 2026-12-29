@@ -24,10 +24,14 @@ Phases in order. Build only what the current phase needs. Tick an item when it's
 **Done when:** a pull request goes through both reviews and CI and is merged.
 
 ## Phase 1 — The browser check covers every feature
-`dom-check.mjs` has no check yet for these:
-- [ ] Hold for 2x
-- [ ] Double-click to skip, and the one-frame steps with `.` and `,`
-- [ ] True-black mode
-- [ ] The start page's other choices (newest posts, Groups, Friends)
+`dom-check.mjs` had no check for these:
+- [x] Hold for 2x
+  - 2026-12-29
+- [x] Double-click to skip, and the one-frame steps with `.` and `,`
+  - 2026-12-29
+- [x] True-black mode
+  - 2026-12-29
+- [x] The start page's other choices (newest posts, Groups, Friends)
+  - 2026-12-29
 
 **Done when:** `node dom-check.mjs` has a passing check for each, and each check fails when its feature is broken on purpose.

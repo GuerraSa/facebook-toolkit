@@ -121,7 +121,11 @@ const CHECKS = [
   ['Feed: every option on', '/', `__store.settings = { follow: true, stories: true, composer: true, seeMore: true, noCounts: true, noPics: true,
       aiPosts: true, sources: ['Spammy Page', 'example.com'], accentOn: true, accent: '#ff0000', black: true };`, `
     const h = (id) => document.getElementById(id).getAttribute('data-fbt-hide');
+    document.head.insertAdjacentHTML('beforeend', '<style>.__fb-dark-mode { --web-wash: #18191a; } body { background: var(--web-wash, #fff); }</style>');
+    const bg = () => getComputedStyle(document.body).backgroundColor, light = bg();
+    document.documentElement.classList.add('__fb-dark-mode');
     return { 'Follow link hidden, post kept': h('fl') === 'follow' && h('followed') === null,
+      'true-black in dark mode, light mode unchanged': light === 'rgb(255, 255, 255)' && bg() === 'rgb(0, 0, 0)',
       'Stories row hidden, feed kept': h('stories') === 'stories' && document.querySelector('[role=feed]').offsetHeight > 0,
       'composer hidden': h('composer') === 'composer',
       'counts hidden': h('cnt') === 'count' && h('shr') === 'count' && h('counted') === null,
@@ -173,6 +177,35 @@ const CHECKS = [
     r['video plays after your click'] = paused === 1;
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '>', bubbles: true }));
     r['Shift+> speeds up and is remembered'] = v.playbackRate === 1.25 && __store.rate === 1.25;
+    Object.defineProperty(v, 'currentTime', { value: 10, writable: true });
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '.', bubbles: true }));
+    r['. steps one frame forward'] = v.currentTime === 10 + 1 / 30;
+    v.currentTime = 10; document.body.dispatchEvent(new KeyboardEvent('keydown', { key: ',', bubbles: true }));
+    r[', steps one frame back'] = v.currentTime === 10 - 1 / 30;
+    return r;`],
+  ['Videos: hold for 2x, double-click to skip', '/', `__store.settings = { hold2x: true, dblSkip: true };`, `
+    const v = document.getElementById('vid'); v.scrollIntoView({ block: 'center' });
+    // The fake video has nothing to play, so its state is set by hand.
+    for (const [k, value] of Object.entries({ paused: false, duration: 60, currentTime: 30 })) Object.defineProperty(v, k, { value, writable: true });
+    const b = v.getBoundingClientRect();
+    const mouse = (type, side) => v.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX: b.left + b.width * side, clientY: b.top + b.height / 2 }));
+    v.playbackRate = 1.5;
+    mouse('pointerdown', 0.5); await sleep(600);
+    const r = { 'holding plays at 2x': v.playbackRate === 2 };
+    mouse('pointerup', 0.5);
+    r['letting go returns to 1.5x'] = v.playbackRate === 1.5;
+    v.playbackRate = 1.5;
+    mouse('pointerdown', 0.5); await sleep(600);
+    mouse('pointerdown', 0.5); await sleep(600); // a second finger must not save 2x as the video's own speed
+    mouse('pointerup', 0.5);
+    r['after a second finger, letting go still returns to 1.5x'] = v.playbackRate === 1.5;
+    v.playbackRate = 1.5;
+    mouse('pointerdown', 0.5); mouse('pointerdown', 0.5); mouse('pointerup', 0.5); mouse('pointerup', 0.5); await sleep(600);
+    r['a quick two-finger tap leaves the speed alone'] = v.playbackRate === 1.5;
+    mouse('dblclick', 0.9);
+    r['double-click on the right skips 10 s ahead'] = v.currentTime === 40;
+    v.currentTime = 30; mouse('dblclick', 0.1);
+    r['double-click on the left skips 10 s back'] = v.currentTime === 20;
     return r;`],
   ...[15, 40].map((min) => [`Break screen, 15-minute limit, ${min} minutes counted`, '/', `__store.settings = { breakMin: 15 }; __store.usage = { last: Date.now(), secs: ${min} * 60 };`, `
     const r = { 'break screen shown': !!document.getElementById('fbt-break') };
@@ -182,8 +215,8 @@ const CHECKS = [
   ['A post opened from a link is never hidden', '/groups/1/posts/9/', '', `
     const h = (id) => document.getElementById(id).getAttribute('data-fbt-hide');
     return { 'group post with Join kept': h('group') === null, 'sponsored and reel posts kept': h('spons1') === null && h('reel') === null && !document.querySelector('#adpost [data-fbt-hide]') };`],
-  ['Start page', '/',`__store.settings = { startPage: 'marketplace' };`, `
-    return { 'fresh visit to home opens Marketplace': location.pathname === '/marketplace/' };`],
+  ...[['marketplace', '/marketplace/'], ['feed', '/?filter=all&sk=h_chr'], ['groups', '/groups/feed/'], ['friends', '/friends/']].map(([page, to]) => [`Start page: ${page}`, '/', `__store.settings = { startPage: '${page}' };`, `
+    return { 'fresh visit to home opens ${to}': location.pathname + location.search === '${to}' };`]),
   ['Marketplace: hide button, remembered, works across tabs', '/marketplace/', '', `
     const xs = document.querySelectorAll('.fbt-x');
     const r = { '3 hide buttons': xs.length === 3, 'button sits on the listing box': xs[0].parentElement.className === 'cell' };
