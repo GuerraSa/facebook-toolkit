@@ -2,6 +2,8 @@
 
 What was merged or built, one paragraph each, newest first: pull request, DECISIONS numbers, and how it was checked. `NEXT.md` stays short by moving its finished items here.
 
+**"www." works in the blocked websites list (2026-12-29):** an entry typed as `www.example.com` never matched a link to example.com. Now an entry works with or without "www." and "https://". A Page's Facebook address in the list is ignored: it hid every post that links to Facebook. Done by aihub, the last point found by code-review. Checked in `test.js`, which fails on the old code. Not released yet.
+
 **A 2x hold gives the video its own speed back, and Phase 1's checks (2026-12-29):** started by aihub. With the speed keys off, letting go always set 1x. Now the video returns to the speed it had, also after a second finger, and a quick two-finger tap no longer leaves it at 2x. `dom-check.mjs` now covers the hold, double-click, frame steps, true-black and every start page, which finishes Phase 1; each check fails when its feature is broken on purpose. Not released yet, not tried on real Facebook.
 
 **Words in comments no longer hide a post (2026-12-27, #10):** written by aihub. A listed word or phrase was searched for in the whole post, comments included; now only in the post's own text, with the rule that labels and links already used. `dom-check.mjs` has four new checks, three of which fail on the old code. Known limits, the same as for labels: a comment without Facebook's "Comment by" or "Reply by" label, in a post that isn't marked as an article, still counts; a shared post marked as an article inside the outer one doesn't. Not released yet.

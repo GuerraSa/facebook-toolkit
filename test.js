@@ -38,6 +38,21 @@ assert.strictEqual(classify(post([], ['https://l.facebook.com/l.php?u=https%3A%2
 assert.strictEqual(classify(post(['TABLOID.NET']), blocked), 'source');
 assert.strictEqual(classify(post(['Spammy'], ['https://notexample.com/']), blocked), null);
 
+// A website works with or without "www." and "https://".
+for (const site of ['example.com', 'www.example.com', 'https://www.example.com/']) {
+  const one = { ...all, sources: [site] };
+  for (const link of ['https://www.example.com/a', 'https://news.example.com/a']) {
+    assert.strictEqual(classify(post([], [link]), one), 'source', `${site} should hide ${link}`);
+  }
+  assert.strictEqual(classify(post([], ['https://notexample.com/']), one), null);
+}
+assert.strictEqual(classify(post(['WWW.EXAMPLE.COM']), { ...all, sources: ['www.example.com'] }), 'source');
+// A name that only starts like a website is still a name, and a Facebook address never hides every post.
+assert.strictEqual(classify(post(['www.Example.com Deals']), { ...all, sources: ['www.Example.com Deals'] }), 'source');
+for (const site of ['facebook.com/somepage', 'www.facebook.com/somepage', 'https://m.facebook.com/somepage']) {
+  assert.strictEqual(classify(post([], ['https://www.facebook.com/other.person']), { ...all, sources: [site] }), null, site);
+}
+
 // Links lose their tracking; Facebook's redirect becomes the real address; clean links stay exactly as they were.
 assert.strictEqual(cleanUrl('https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.org%2F%3Fa%3D1%26fbclid%3Dx&h=AT0'), 'https://example.org/?a=1');
 assert.strictEqual(cleanUrl('https://www.facebook.com/someone?__cft__[0]=abc&__tn__=R&id=5'), 'https://www.facebook.com/someone?id=5');
