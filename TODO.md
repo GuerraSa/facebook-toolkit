@@ -32,6 +32,6 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [ ] Correct what the docs say about the checks and the runner
   Where: AGENTS.md:34 (says `scripts/checks.sh` runs every check, but line 27 says it skips the browser check) and AGENTS.md:65 (calls the owner's machine a default place for checks, which line 30 forbids here); docs/CI.md, "A runner on your own machine" (explains a runner this public repo must not have, from a `deploy/ci-runner/` folder that doesn't exist); docs/chats/history.md, "Project template added" (says the GitLab files were left out, but `.gitlab-ci.yml` came in the same pull request).
   Done when: each of these says what is true here, that section of `docs/CI.md` is gone, and nothing left in the repo points to it or to `deploy/` (`.github/workflows/checks.yml` has a comment that does). DECISIONS entries stay as they are.
-- [ ] Don't switch to 2x after a quick two-finger tap on a video
+- [x] Don't switch to 2x after a quick two-finger tap on a video
   Where: facebook-toolkit.user.js:482-496 (the `pointerdown` handler and `holdTimer`). A second `pointerdown` within 400 ms replaces `holdTimer` without clearing the first timer, so lifting both fingers cancels only the second and the first still sets 2x. Fix: clear `holdTimer` before setting it. Found by reading the code, not reproduced.
   Done when: `dom-check.mjs` sends two `pointerdown`s and lifts before 400 ms on a playing video, and its speed is unchanged afterwards.

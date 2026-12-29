@@ -199,6 +199,9 @@ const CHECKS = [
     mouse('pointerdown', 0.5); await sleep(600); // a second finger must not save 2x as the video's own speed
     mouse('pointerup', 0.5);
     r['after a second finger, letting go still returns to 1.5x'] = v.playbackRate === 1.5;
+    v.playbackRate = 1.5;
+    mouse('pointerdown', 0.5); mouse('pointerdown', 0.5); mouse('pointerup', 0.5); mouse('pointerup', 0.5); await sleep(600);
+    r['a quick two-finger tap leaves the speed alone'] = v.playbackRate === 1.5;
     mouse('dblclick', 0.9);
     r['double-click on the right skips 10 s ahead'] = v.currentTime === 40;
     v.currentTime = 30; mouse('dblclick', 0.1);

@@ -26,12 +26,12 @@ Phases in order. Build only what the current phase needs. Tick an item when it's
 ## Phase 1 — The browser check covers every feature
 `dom-check.mjs` had no check for these:
 - [x] Hold for 2x
-  - 2026-12-28
+  - 2026-12-29
 - [x] Double-click to skip, and the one-frame steps with `.` and `,`
-  - 2026-12-28
+  - 2026-12-29
 - [x] True-black mode
-  - 2026-12-28
+  - 2026-12-29
 - [x] The start page's other choices (newest posts, Groups, Friends)
-  - 2026-12-28
+  - 2026-12-29
 
 **Done when:** `node dom-check.mjs` has a passing check for each, and each check fails when its feature is broken on purpose.

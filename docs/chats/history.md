@@ -2,6 +2,8 @@
 
 What was merged or built, one paragraph each, newest first: pull request, DECISIONS numbers, and how it was checked. `NEXT.md` stays short by moving its finished items here.
 
+**A 2x hold gives the video its own speed back, and Phase 1's checks (2026-12-29):** started by aihub. With the speed keys off, letting go always set 1x. Now the video returns to the speed it had, also after a second finger, and a quick two-finger tap no longer leaves it at 2x. `dom-check.mjs` now covers the hold, double-click, frame steps, true-black and every start page, which finishes Phase 1; each check fails when its feature is broken on purpose. Not released yet, not tried on real Facebook.
+
 **Words in comments no longer hide a post (2026-12-27, #10):** written by aihub. A listed word or phrase was searched for in the whole post, comments included; now only in the post's own text, with the rule that labels and links already used. `dom-check.mjs` has four new checks, three of which fail on the old code. Known limits, the same as for labels: a comment without Facebook's "Comment by" or "Reply by" label, in a post that isn't marked as an article, still counts; a shared post marked as an article inside the outer one doesn't. Not released yet.
 
 **Three fixes before v1.1.3 (2026-12-27, #6):** switching off "Hide posts I already scrolled past" no longer erases the saved list; "5 more minutes" always removes the break screen, however far the count is past the limit; "Show my N hidden listings again" asks first (the owner's choice). Each has a check in `dom-check.mjs` that fails on the old code. That check also waits for Chrome to close before it deletes its temporary folder: on Windows it crashed there after passing. Released in v1.1.3.

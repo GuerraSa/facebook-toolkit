@@ -485,6 +485,7 @@
     const v = videoAt(e);
     if (v) lastVideo = v;
     if (settings.hold2x && v && !v.paused && e.button === 0) {
+      clearTimeout(holdTimer); // a second finger replaces the first one's timer
       holdTimer = setTimeout(() => {
         if (holding) return; // a second finger: 2x is not the video's own speed
         holding = { v, speed: v.playbackRate };
