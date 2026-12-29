@@ -88,6 +88,13 @@ assert.strictEqual(mpKeep('Floor lamp, brass · $40 · Austin, TX', r), true);
 assert.strictEqual(mpKeep('Floor lamp, broken shade · $5 · Austin, TX', r), false);
 assert.strictEqual(mpKeep('Floor lamp · $40 · Dallas, TX', r), false);
 assert.strictEqual(mpKeep('anything', mpRules(null)), true);
+// Quotes also work after in: and -.
+const q = mpRules('lamp in:"San Jose" -"needs work"');
+assert.deepStrictEqual(q, { must: [], not: ['needs work'], place: ['san jose'] });
+assert.strictEqual(mpKeep('Floor lamp · $40 · San Jose, CA', q), true);
+assert.strictEqual(mpKeep('Floor lamp · $40 · Dallas, TX', q), false);
+assert.strictEqual(mpKeep('Floor lamp, needs work · $5 · San Jose, CA', q), false);
+assert.strictEqual(mpKeep('Work lamp, needs a bulb · $5 · San Jose, CA', q), true); // the words apart don't count
 
 assert.strictEqual(itemId('https://www.facebook.com/marketplace/item/1234567890/?ref=search'), '1234567890');
 assert.strictEqual(itemId('/marketplace/category/vehicles'), null);

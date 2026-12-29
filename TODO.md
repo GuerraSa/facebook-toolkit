@@ -17,7 +17,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [x] Accept "www." in the blocked websites list
   Where: facebook-toolkit.user.js:85 (`classify`). "www." is only dropped after "https://", so an entry typed as `www.example.com` never matches a link to example.com. Reproduced in Node.
   Done when: `test.js` shows that the entries `example.com`, `www.example.com` and `https://www.example.com/` each hide posts linking to `https://www.example.com/a` and `https://news.example.com/a`, and that a post linking to `https://notexample.com/` stays.
-- [ ] Support quotes after in: and - in Marketplace search rules
+- [x] Support quotes after in: and - in Marketplace search rules
   Where: facebook-toolkit.user.js:122-130 (`mpRules`) and the README's search rules. `in:"san jose"` is read as the place `"san`, quote mark included, so every listing is hidden; `-"needs work"` hides nothing. Reproduced in Node. Only with search rules switched on.
   Done when: `test.js` shows `in:"san jose"` keeps a listing in San Jose and hides one in Dallas, `-"needs work"` hides a listing with those words, and the existing rules still pass. The README mentions both and says the rules search the listing's whole text, not only its title.
 - [x] Go back to the video's own speed after a 2x hold
