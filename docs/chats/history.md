@@ -2,6 +2,8 @@
 
 What was merged or built, one paragraph each, newest first: pull request, DECISIONS numbers, and how it was checked. `NEXT.md` stays short by moving its finished items here.
 
+**Quotes work after `in:` and `-` in Marketplace search rules (2026-12-29):** `in:"san jose"` hid every listing and `-"needs work"` hid nothing. Now both take a phrase, and the README says that the rules search all the text shown on a listing. Done by aihub. Checked in `test.js`, which fails on the old code. Not released yet.
+
 **"www." works in the blocked websites list (2026-12-29):** an entry typed as `www.example.com` never matched a link to example.com. Now an entry works with or without "www." and "https://". A Page's Facebook address in the list is ignored: it hid every post that links to Facebook. Done by aihub, the last point found by code-review. Checked in `test.js`, which fails on the old code. Not released yet.
 
 **A 2x hold gives the video its own speed back, and Phase 1's checks (2026-12-29):** started by aihub. With the speed keys off, letting go always set 1x. Now the video returns to the speed it had, also after a second finger, and a quick two-finger tap no longer leaves it at 2x. `dom-check.mjs` now covers the hold, double-click, frame steps, true-black and every start page, which finishes Phase 1; each check fails when its feature is broken on purpose. Not released yet, not tried on real Facebook.
