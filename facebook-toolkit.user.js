@@ -119,13 +119,14 @@
     return body && body.trim() ? hash('t:' + squash(body).slice(0, 200)) : null;
   }
 
-  // Marketplace search rules typed into the search box: "two words" must appear, -word must not, in:place must be in the listing.
+  // Marketplace search rules typed into the search box: "two words" must appear, -word must not, in:place must be in the listing. Quotes also work after - and in:.
   function mpRules(query) {
     const r = { must: [], not: [], place: [] };
-    for (const [, quoted, minus, inPlace, word] of (query || '').matchAll(/"([^"]+)"|(-?)(in:)?(\S+)/g)) {
-      if (quoted) r.must.push(quoted.toLowerCase());
-      else if (inPlace) r.place.push(word.toLowerCase());
-      else if (minus) r.not.push(word.toLowerCase());
+    for (const [, minus, inPlace, quoted, word] of (query || '').matchAll(/(-?)(in:)?(?:"([^"]+)"|(\S+))/g)) {
+      const text = (quoted || word).toLowerCase();
+      if (inPlace) r.place.push(text);
+      else if (minus) r.not.push(text);
+      else if (quoted) r.must.push(text);
     }
     return r;
   }
