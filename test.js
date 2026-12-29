@@ -47,6 +47,11 @@ for (const site of ['example.com', 'www.example.com', 'https://www.example.com/'
   assert.strictEqual(classify(post([], ['https://notexample.com/']), one), null);
 }
 assert.strictEqual(classify(post(['WWW.EXAMPLE.COM']), { ...all, sources: ['www.example.com'] }), 'source');
+// A name that only starts like a website is still a name, and a Facebook address never hides every post.
+assert.strictEqual(classify(post(['www.Example.com Deals']), { ...all, sources: ['www.Example.com Deals'] }), 'source');
+for (const site of ['facebook.com/somepage', 'www.facebook.com/somepage', 'https://m.facebook.com/somepage']) {
+  assert.strictEqual(classify(post([], ['https://www.facebook.com/other.person']), { ...all, sources: [site] }), null, site);
+}
 
 // Links lose their tracking; Facebook's redirect becomes the real address; clean links stay exactly as they were.
 assert.strictEqual(cleanUrl('https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.org%2F%3Fa%3D1%26fbclid%3Dx&h=AT0'), 'https://example.org/?a=1');

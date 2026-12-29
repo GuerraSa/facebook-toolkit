@@ -86,8 +86,9 @@
       if (!v) continue;
       // A website (has a dot, no spaces): any link to it, or the site name Facebook prints on link previews.
       if (/^[^\s]+\.[a-z]{2,}$/.test(v)) {
+        if (/(^|\.)facebook\.com$/.test(v)) continue; // nearly every post links there: the whole feed would go
         if (labels.has(v) || labels.has('www.' + v) || links.some((h) => { const host = hostOf(h); return host === v || host.endsWith('.' + v); })) return 'source';
-      } else if (labels.has(squash(v))) return 'source'; // a person or Page: their name as a link or label
+      } else if (labels.has(squash(s))) return 'source'; // a person or Page: their name as a link or label
     }
     const t = text.toLowerCase();
     return settings.phrases.some((p) => t.includes(p.toLowerCase())) ? 'phrase' : null;
