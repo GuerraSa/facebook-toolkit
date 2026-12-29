@@ -4,7 +4,7 @@ Last updated: 2026-12-29. **Where we are:** v1.1.3 is the latest version, with e
 
 **Next:**
 
-1. The items in `TODO.md`, in order. The first open one keeps settings saved in another tab while the panel is open.
+1. The items in `TODO.md`, in order. The first open one is about Facebook's "leaving Facebook" page.
 
 How we got here, newest first: `docs/chats/history.md`, and each chat's report in `docs/chats/`.
 

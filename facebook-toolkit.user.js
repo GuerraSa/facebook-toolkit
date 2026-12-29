@@ -702,6 +702,8 @@
       el('h2', { textContent: 'Facebook Toolkit' }),
       ...FIELDS.flatMap(([title, fields]) => [el('h3', { textContent: title }), ...fields.map(field), ...(title === 'Marketplace' ? [clear] : [])]),
       el('div', { className: 'fbt-row fbt-sticky' }, save, el('button', { textContent: 'Cancel', onclick: close })));
+    const raw = (input) => (input.type === 'checkbox' ? input.checked : input.value);
+    const opened = Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, raw(input)]));
 
     clear.onclick = () => {
       if (!confirm('Show all your hidden listings again? This clears the saved list.')) return;
@@ -712,11 +714,12 @@
       rerun();
     };
     save.onclick = () => {
+      load(); // another tab may have saved while the panel was open: apply only what was edited here
       for (const [key, input] of Object.entries(inputs)) {
+        if (raw(input) === opened[key]) continue;
         const d = DEFAULTS[key];
         settings[key] = Array.isArray(d) ? input.value.split('\n').map((p) => p.trim()).filter(Boolean)
-          : typeof d === 'boolean' ? input.checked
-            : typeof d === 'number' ? Number(input.value) : input.value;
+          : typeof d === 'number' ? Number(input.value) : raw(input);
       }
       GM_setValue('settings', settings);
       close();
