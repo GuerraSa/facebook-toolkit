@@ -14,7 +14,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
 - [ ] Keep settings saved in another tab while the panel is open
   Where: facebook-toolkit.user.js:676-716 (`openSettings`, `save.onclick`). The panel reads the settings when it opens, and Save writes every field back, so what another tab saved in between is lost. Fix: on Save, read the stored settings again and apply only the fields changed in this panel. Reproduced in Chrome.
   Done when: `dom-check.mjs` opens the panel, stores new phrases and websites as another tab would, changes one other option and clicks Save: all the changes are stored, and editing a list in the panel still saves.
-- [ ] Accept "www." in the blocked websites list
+- [x] Accept "www." in the blocked websites list
   Where: facebook-toolkit.user.js:85 (`classify`). "www." is only dropped after "https://", so an entry typed as `www.example.com` never matches a link to example.com. Reproduced in Node.
   Done when: `test.js` shows that the entries `example.com`, `www.example.com` and `https://www.example.com/` each hide posts linking to `https://www.example.com/a` and `https://news.example.com/a`, and that a post linking to `https://notexample.com/` stays.
 - [ ] Support quotes after in: and - in Marketplace search rules
